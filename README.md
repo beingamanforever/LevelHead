@@ -39,16 +39,35 @@ Per backbone and rule: [`results/`](results/).
 ## Quickstart
 
 ```bash
-git clone https://github.com/beingamanforever/LevelHead && cd LevelHead
-pip install -e ".[hf]"
-python examples/demo.py scan.jpg --out upright.jpg
+pip install "levelhead[hf] @ git+https://github.com/beingamanforever/LevelHead"
+levelhead scan.jpg photo.png --out-dir upright      # add --backbone pp-lcnet, doctr, openai:gpt-4o-mini, ...
 ```
 
-`LevelHead(backbone).predict(image)` wraps anything that maps images to (N, 4) probabilities: CNN, ViT, OCR page classifier or VLM.
+```python
+from levelhead import LevelHead
+
+lh = LevelHead("pp-lcnet")        # "hf[:<repo>]", "doctr", or "<provider>:<model>" for openrouter, openai, anthropic, gemini, ollama
+page = lh("scan.jpg")             # path, PIL image or numpy array in, upright page out: drop it in front of any OCR step
+preds = lh.predict_batch(pages)   # many pages, one backbone call; preds[i].angle, .tilt, .posterior, .apply(page)
+```
+
+**Bring any model.** A backbone is any function from images to four orientation scores; nothing is trained.
+
+```python
+from levelhead import LevelHead, from_labels
+from levelhead.backbones import VLM
+
+LevelHead(from_labels(my_classifier, degrees=[0, 90, 180, 270], clockwise=True))   # your model's labels, any order or direction
+LevelHead(from_labels(my_osd))                     # or a model or cloud API that returns one angle per page
+LevelHead(VLM("gpt-4o-mini", provider="openai"))  # any OpenAI-compatible endpoint (key from OPENAI_API_KEY), or base_url=...
+LevelHead(VLM(ask=lambda image, prompt: my_client.reply(image, prompt)))   # any other API or SDK: return the reply text
+```
+
+PaddleOCR and docTR backbones need the `[paddle]` or `[doctr]` extra in place of `[hf]`.
 
 ## Repository
 
-`levelhead/` the method · `examples/`, `tests/` demo and self-checks · `experiments/` every script behind the paper's tables · `results/` scores on public benchmarks · `paper/` the paper and supplementary · `docs/` project page and video
+`levelhead/` the method, backbones and the `levelhead` command · `tests/` self-checks · `experiments/` every script behind the paper's tables · `results/` scores on public benchmarks · `paper/` the paper and supplementary · `docs/` project page and video
 
 Builds on [jdeskew](https://github.com/phamquiluan/jdeskew); evaluates on [OmniDocBench](https://github.com/opendatalab/OmniDocBench), [ORB](https://arxiv.org/abs/2511.04161), Real5-OmniDocBench and [DISE 2021](https://huggingface.co/datasets/phamquiluan/DISE-2021).
 Paper under review at CVPR 2027; a citation will follow. [Apache 2.0](LICENSE).
