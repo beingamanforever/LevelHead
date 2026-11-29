@@ -1,4 +1,4 @@
-"""Download the real captures to label for the orientation benchmark : every photograph of
+"""Download the real captures to label for the orientation benchmark: every photograph of
 Real5-OmniDocBench-Skew and Real5-OmniDocBench-Screen-Photography (both sets in full).
 Uses curl (the local Python has no CA bundle); resumable, existing files are skipped.
 Usage: python fetch_real5_label.py <out_dir>

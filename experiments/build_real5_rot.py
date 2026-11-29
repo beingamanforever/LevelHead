@@ -11,7 +11,6 @@ Usage: python build_real5_rot.py <view_dir> <labels.jsonl> <out_dir>
 """
 import json, math, random, sys
 from pathlib import Path
-import numpy as np
 from PIL import Image
 
 VIEW, LABELS, OUT = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])

@@ -1,4 +1,4 @@
-"""Orientation labelling for real captures (benchmark A1).
+"""Orientation labelling for real captures.
 
 Label = the clockwise angle by which the page is turned, the same convention as ODB-any: an upright page is 0,
 a page turned a quarter turn clockwise (text top pointing right) is 90, upside down is 180.
@@ -13,7 +13,7 @@ M mixed orientations, Backspace or B back, Tab or N next unlabelled, G guide lin
 Labels are appended to a JSONL file; the last label per image wins, so relabelling is safe.
 Usage: python label_tool.py --images DIR --out labels.jsonl [--port 8777]   then open http://127.0.0.1:8777
 """
-import argparse, json, math, mimetypes, time
+import argparse, json, mimetypes, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote

@@ -12,7 +12,6 @@ Every frame is drawn by `video.html` from real outputs of the paper's runs, and 
 | `prep.py` | collects `assets/` and `data/scene.json` from the paper's runs; it needs the run outputs, which are not released |
 | `data/` | narration script, scene timing, the real outputs on screen, and the cue sheet |
 | `assets/`, `audio/` | public pages (OmniDocBench, Real5 and the Figure 4 pages), recorded narration and music |
-| `script.md`, `storyboard.md` | the narration and the shot list, with the source of every number |
 
 ## Build
 
